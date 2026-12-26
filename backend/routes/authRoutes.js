@@ -2,7 +2,7 @@
 const express = require('express')
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
-const User = require('../models/User')
+const User = require('../models/user')
 const auth = require('../middleware/auth')
 
 const router = express.Router()
@@ -12,7 +12,6 @@ router.post('/signup', async (req, res) => {
     try {
         const { name, email, password } = req.body
 
-        // Check all fields
         if (!name || !email || !password) {
             return res.status(400).json({
                 message: 'Please fill all fields.'
@@ -25,7 +24,6 @@ router.post('/signup', async (req, res) => {
             })
         }
 
-        // Check existing user
         const existingUser = await User.findOne({
             email: email.trim().toLowerCase()
         })
@@ -36,10 +34,8 @@ router.post('/signup', async (req, res) => {
             })
         }
 
-        // Hash password
         const hashedPassword = await bcrypt.hash(password, 10)
 
-        // Create user
         const newUser = new User({
             name: name.trim(),
             email: email.trim().toLowerCase(),
@@ -48,7 +44,6 @@ router.post('/signup', async (req, res) => {
 
         await newUser.save()
 
-        // Generate token
         const token = jwt.sign(
             { id: newUser._id },
             process.env.JWT_SECRET,
@@ -75,7 +70,6 @@ router.post('/signup', async (req, res) => {
     }
 })
 
-
 // LOGIN API
 router.post('/login', async (req, res) => {
     try {
@@ -87,7 +81,6 @@ router.post('/login', async (req, res) => {
             })
         }
 
-        // Find user
         const user = await User.findOne({
             email: email.trim().toLowerCase()
         })
@@ -98,7 +91,6 @@ router.post('/login', async (req, res) => {
             })
         }
 
-        // Compare passwords
         const isMatch = await bcrypt.compare(
             password,
             user.password
@@ -110,7 +102,6 @@ router.post('/login', async (req, res) => {
             })
         }
 
-        // Generate token
         const token = jwt.sign(
             { id: user._id },
             process.env.JWT_SECRET,
@@ -157,7 +148,6 @@ router.get('/me', auth, async (req, res) => {
         })
     }
 })
-
 
 // SAVE OR UPDATE STUDENT ASSESSMENT
 router.put('/assessment', auth, async (req, res) => {
