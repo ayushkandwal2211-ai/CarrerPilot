@@ -57,7 +57,7 @@ function Assessment({ onSubmit, user }) {
       const token = localStorage.getItem('careerPilotToken')
 
       const response = await fetch(
-        'http://localhost:5000/api/auth/assessment',
+        'https://carrerpilot-backend-kc1k.onrender.com/api/auth/assessment',
         {
           method: 'PUT',
           headers: {

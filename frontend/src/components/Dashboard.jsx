@@ -18,7 +18,7 @@ function Dashboard({ user, onNavigate, onLogout }) {
         setError('')
 
         const response = await fetch(
-          'http://localhost:5000/api/career/recommend',
+          'https://carrerpilot-backend-kc1k.onrender.com/api/career/recommend',
           {
             method: 'POST',
             headers: {

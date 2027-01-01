@@ -39,7 +39,7 @@ function App() {
 
       try {
         const response = await fetch(
-          'http://localhost:5000/api/auth/me',
+          'https://carrerpilot-backend-kc1k.onrender.com/api/auth/me',
           {
             method: 'GET',
             headers: {
